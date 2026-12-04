@@ -342,24 +342,13 @@
           return;
         }
 
-        if (e.data.type === 'wlab:dev:setColorMode') {
-          currentMode = e.data.colorMode || 'light';
-          console.debug('[SiteColors][IMP:6][messageHandler][setColorMode][Params] colorMode=' + currentMode + ' [INFO]');
-          applyCurrentMode();
-          return;
-        }
-
-        if (e.data.type === 'wlab:dev:setSetting' && e.data.key === 'design.colors') {
-          console.debug('[SiteColors][IMP:5][messageHandler][setSetting][ConditionCheck] design.colors changed [INFO]');
-          storedColors = e.data.value;
-          applyCurrentMode();
-        }
       });
     })();
   </script>
-  <script type="module" crossorigin src="./assets/widget-Do5TzQ0g.js"></script>
+  <script type="module" crossorigin src="./assets/widget-1L0W6wOB.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/types-rhHiLeSB.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+  <link rel="modulepreload" crossorigin href="./assets/color-mode-g09DZzIV.js">
   <link rel="modulepreload" crossorigin href="./assets/message-bus-KbWaFWkL.js">
 </head>
 <body>
