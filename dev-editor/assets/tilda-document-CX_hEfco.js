@@ -431,7 +431,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},n=r.iterator||"@@iterator",o=r.toS
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data: https://static.wlab.pro; form-action 'none'; base-uri 'none'">
 <link rel="stylesheet" href="https://static.tildacdn.com/css/tilda-grid-3.0.min.css">
 <link rel="stylesheet" href="https://static.tildacdn.com/css/tilda-popup-1.1.min.css">
 <link rel="stylesheet" href="https://static.tildacdn.com/ws/project10668993/tilda-blocks-page73475797.min.css?t=1796025003">
@@ -1370,6 +1370,7 @@ role="dialog"
 aria-modal="true"
 tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> </div> <div class="t-popup__bg"></div></div> <style>#rec2142554021[data-record-type="396"]:not(.t1093__record-in-popup),#rec2142554021[data-parenttplid="396"]:not(.t1093__record-in-popup){display:none;}</style> <style>#rec2149618131 .t1093 .t-popup__bg{background-color:rgba(23,23,23,0.70);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);}</style> <style>#rec2149618131 .t1093 .t-popup.t-popup-anim-fadein .t-popup__container{transition-timing-function:ease-in-out;}</style> <script>t_onReady(function() {t_onFuncLoad('t1093__init',function() {t1093__init('2149618131');});t_onFuncLoad('t1093__initPopup',function() {t1093__initPopup('2149618131');});});<\/script> </div>
 </div>
+<style id="booking-preview-font"></style>
 <!-- WLAB_TILDA_PREVIEW_SCRIPT -->
 </body>
 </html>
@@ -2216,6 +2217,26 @@ $(document).ready(function () {
 
   const policyLink = document.querySelector('.widget-policy-link');
   const rootStyle = document.documentElement.style;
+  const fontSheet = document.getElementById('booking-preview-font');
+
+  function applyFont(files) {
+    const faces = files.flatMap(file => {
+      try {
+        const url = new URL(file.url);
+        const weight = String(file.weight);
+        if (url.origin !== 'https://static.wlab.pro' || !/^\\d{3}(?: \\d{3})?$/.test(weight)) return [];
+        return [\`@font-face { font-family: WlabBookingFont; font-weight: \${weight}; font-display: swap; src: url(\${JSON.stringify(url.href)}); }\`];
+      } catch {
+        return [];
+      }
+    });
+    const css = faces.length ? \`\${faces.join('\\n')}
+      #rec2142554021 .tn-atom, #rec2142554021 .tn-atom *,
+      #rec2142554021 .custom-widget, #rec2142554021 .custom-widget * {
+        font-family: WlabBookingFont, Inter, Arial, sans-serif !important;
+      }\` : '';
+    if (fontSheet.textContent !== css) fontSheet.textContent = css;
+  }
   window.addEventListener('message', (event) => {
     if (event.source !== window.parent || event.data?.type !== 'wlab:onlineBooking:texts') return;
     for (const { field, element, original } of editableText) {
@@ -2223,7 +2244,7 @@ $(document).ready(function () {
       if (typeof text === 'string') element.textContent = text;
       else element.replaceChildren(...original.map((node) => node.cloneNode(true)));
     }
-    const { accent, policyUrl, days, times } = event.data.settings;
+    const { accent, policyUrl, days, times, fontFiles } = event.data.settings;
     if (/^#[0-9a-f]{6}$/i.test(accent)) {
       rootStyle.setProperty('--booking-accent', accent);
       rootStyle.setProperty('--booking-accent-rgb',
@@ -2232,6 +2253,7 @@ $(document).ready(function () {
       rootStyle.removeProperty('--booking-accent');
       rootStyle.removeProperty('--booking-accent-rgb');
     }
+    applyFont(fontFiles);
     policyLink.href = policyUrl || '#';
     policyLink.target = policyUrl ? '_blank' : '';
     policyLink.rel = 'noopener noreferrer';
