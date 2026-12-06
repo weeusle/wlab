@@ -848,7 +848,6 @@ Object.defineProperty(window, 'parent', { configurable: true, value: window });
   background: rgba(23, 23, 23, 0.08);
   width: 100%;
   outline: none;
-  border: none;
   height: 64px;
   border-radius: 16px;
   padding: 20px 24px;
@@ -858,7 +857,9 @@ Object.defineProperty(window, 'parent', { configurable: true, value: window });
 }
 .form-group-input.filled{
   background: rgba(255, 88, 197, 0.08);
-  border: 1px solid rgba(255, 88, 197, 0.24);
+}
+.form-group-input:focus{
+  background: rgba(23, 23, 23, 0.12);
 }
 .form-group-input::placeholder{
   color: rgba(23, 23, 23, 0.48);
