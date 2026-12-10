@@ -6,7 +6,7 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
     >
       <wl-copyright></wl-copyright>
     </div>
-  `}function _(e){if(!e.isOpen)return i`${d()}`;const n=["wheel-holder"];e.widgetState==="spinning"&&n.push("wheel-holder--centered"),e.widgetState==="win"&&n.push("wheel-holder--win");let a="";const l=window.innerWidth<576,s=8,r=l?45:0;return e.widgetState==="spinning"&&e.isAnimating&&e.spinFinalAngleDeg===null?a="":e.spinFinalAngleDeg!==null&&e.spinSector!==null?a=`transform: rotate(${e.spinFinalAngleDeg+r}deg);`:e.spinSector!==null&&e.wheelLockedToSector?a=`transform: rotate(${360/s*e.spinSector+r}deg);`:e.wheelAngle!==null&&(a=`transform: rotate(${e.wheelAngle+r}deg); transition: transform 250ms ease-out;`),i`
+  `}function _(e){if(!e.isOpen)return i`${d()}`;const n=["wheel-holder"];e.widgetState==="spinning"&&n.push("wheel-holder--centered"),e.widgetState==="win"&&n.push("wheel-holder--win");let a="";const l=window.innerWidth<576,s=8,o=l?45:0;return e.widgetState==="spinning"&&e.isAnimating&&e.spinFinalAngleDeg===null?a="":e.spinFinalAngleDeg!==null&&e.spinSector!==null?a=`transform: rotate(${e.spinFinalAngleDeg+o}deg);`:e.spinSector!==null&&e.wheelLockedToSector?a=`transform: rotate(${360/s*e.spinSector+o}deg);`:e.wheelAngle!==null&&(a=`transform: rotate(${e.wheelAngle+o}deg); transition: transform 250ms ease-out;`),i`
     <div class="widget widget--modal widget-fortune-2 widget-fortune-2--skin-2">
       <div class="widget-overlay"></div>
       <div
@@ -21,7 +21,7 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
           <div class="wheel-circle-animation"></div>
         </div>
         <div class="widget-content widget-content--${e.widgetState}">
-          <a class="widget-close btn-square" @click=${o=>{o.preventDefault(),e.close()}}>
+          <a class="widget-close btn-square" @click=${r=>{r.preventDefault(),e.close()}}>
             <i class="icon-24"><svg><use href="#wl-icon-x-close"></use></svg></i>
           </a>
 
@@ -76,28 +76,28 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
 
       <form @submit=${a=>a.preventDefault()}>
         <div class="form">
-          ${e.config.settings.phone.enabled?i`<div class="input-row">
+          ${e.config.settings.phone.enabled?i`<div class="input-row wl-validation-field">
                 <input
                   type="tel"
                   inputmode="tel"
                   autocomplete="tel"
-                  class="form-control form-input js-phone ${e.phoneError?"error":""}"
+                  class="wl-validation-input form-control form-input js-phone ${e.phoneError?"error":""}"
                   placeholder=${e.phone.placeholder||"Номер телефона"}
                   .value=${c(e.phone.formatted)}
                   @input=${a=>e.handlePhoneInput(a)}
                 >
-                <label class="error">${e.phoneError||"Обязательно для заполнения"}</label>
+                <label class="error wl-validation-message">${e.phoneError||"Обязательно для заполнения"}</label>
               </div>`:t}
 
-          ${e.config.settings.email.enabled?i`<div class="input-row">
+          ${e.config.settings.email.enabled?i`<div class="input-row wl-validation-field">
                 <input
                   type="email"
-                  class="form-control form-input ${e.emailError?"error":""}"
+                  class="wl-validation-input form-control form-input ${e.emailError?"error":""}"
                   placeholder="Email"
                   .value=${e.formEmail}
                   @input=${a=>e.handleEmailInput(a.target.value)}
                 >
-                <label class="error">${e.emailError||"Обязательно для заполнения"}</label>
+                <label class="error wl-validation-message">${e.emailError||"Обязательно для заполнения"}</label>
               </div>`:t}
 
           ${e.builtWheelUrl?i`<a
@@ -113,8 +113,8 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
       </form>
 
       <div class="agree">
-        <div class="input-checkbox ${e.agreeError?"error":""}">
-          <label class="error">Согласие обязательно</label>
+        <div class="input-checkbox wl-validation-consent ${e.agreeError?"error":""}">
+          <label class="error wl-validation-message">Согласие обязательно</label>
           <input
             type="checkbox"
             id="wl-rules-agree"
@@ -132,10 +132,10 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
         </div>
       </div>
     </div>
-  `}function v(e){return i`<div class="wlab-fortune__step-2"></div>`}function f(e){const n=e.orderData;if(!n)return i`${t}`;const a=n.closeButton?.text||e.config.texts.winCloseText||"Закрыть",l=n.closeButton?.link||"",s=!!l&&l!=="javascript:void(0);",r=n.winHeader||e.config.texts.winHeader||"";return i`
+  `}function v(e){return i`<div class="wlab-fortune__step-2"></div>`}function f(e){const n=e.orderData;if(!n)return i`${t}`;const a=n.closeButton?.text||e.config.texts.winCloseText||"Закрыть",l=n.closeButton?.link||"",s=!!l&&l!=="javascript:void(0);",o=n.winHeader||e.config.texts.winHeader||"";return i`
     <div class="step-3">
       <div class="h1">
-        ${r} <span class="text-primary">${n.prize||""}</span>
+        ${o} <span class="text-primary">${n.prize||""}</span>
       </div>
 
       ${n.promoCode||n.text||n.countDownDate||n.note?i`<div class="h3 instructions">
@@ -173,7 +173,7 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
               @click=${()=>e.handleFinish()}
             >${a}</a>`:i`<a
               class="button button--ghost button--lg button--full-width"
-              @click=${o=>{o.preventDefault(),e.handleFinish()}}
+              @click=${r=>{r.preventDefault(),e.handleFinish()}}
             >${a}</a>`}
       </div>
     </div>

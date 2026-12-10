@@ -1,4 +1,4 @@
-import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from"./live-xeR7lwO4.js";import{f as g}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function L(e){if(e.config.design.hideLogo)return t;const i=e._badgeVisible?"badge--visible":"";return l`
+import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from"./live-xeR7lwO4.js";import{f as g}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function m(e){if(e.config.design.hideLogo)return t;const i=e._badgeVisible?"badge--visible":"";return l`
     <div
       class="badge ${i}"
       @mouseenter=${()=>e._onBadgeEnter()}
@@ -6,7 +6,7 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
     >
       <wl-copyright></wl-copyright>
     </div>
-  `}function m(e){if(e.config.design.hideLogo)return t;const i=e.widgetState==="spinning"||e.widgetState==="win",a=e._badgeVisible||i?"badge--visible":"";return l`
+  `}function L(e){if(e.config.design.hideLogo)return t;const i=e.widgetState==="spinning"||e.widgetState==="win",a=e._badgeVisible||i?"badge--visible":"";return l`
     <div
       class="wl-badge-float ${a}"
       @mouseenter=${()=>e._onBadgeEnter()}
@@ -58,7 +58,7 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
               <i class="icon-24"><svg><use href="#wl-icon-x-close"></use></svg></i>
             </a>
 
-            ${L(e)}
+            ${m(e)}
 
             <div class="widget-container ${e.config.design.hideLogo?"no-logo":""} ${e.isContentFading?"widget-container--fading":""}">
               ${e.widgetState==="main"?x(e):t}
@@ -80,7 +80,7 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
           </div>
         </div>
 
-        ${m(e)}
+        ${L(e)}
       </div>
     </div>
 
@@ -110,30 +110,30 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
 
         <div class="wl-cols__right">
           <form @submit=${r=>r.preventDefault()}>
-            ${e.config.settings.phone.enabled?l`<div class="wl-field ${e.phoneError?"wl-field--error":""}">
+            ${e.config.settings.phone.enabled?l`<div class="wl-field wl-validation-field ${e.phoneError?"wl-field--error":""}">
                   <input
                     type="tel"
                     inputmode="tel"
                     autocomplete="tel"
-                    class="form-control form-input js-phone wl-input__field ${e.phoneError?"error":""}"
+                    class="wl-validation-input form-control form-input js-phone wl-input__field ${e.phoneError?"error":""}"
                     placeholder=${e._phoneFocused&&e.phone.placeholder||"Номер телефона"}
                     .value=${w(e.phone.formatted)}
                     @input=${r=>e.handlePhoneInput(r)}
                     @focus=${()=>e._onPhoneFocus()}
                     @blur=${()=>e._onPhoneBlur()}
                   >
-                  <label class="wl-field__error">${e.phoneError||"Обязательно для заполнения"}</label>
+                  <label class="wl-field__error wl-validation-message">${e.phoneError||"Обязательно для заполнения"}</label>
                 </div>`:t}
 
-            ${e.config.settings.email.enabled?l`<div class="wl-field ${e.emailError?"wl-field--error":""}">
+            ${e.config.settings.email.enabled?l`<div class="wl-field wl-validation-field ${e.emailError?"wl-field--error":""}">
                   <input
                     type="email"
-                    class="form-control form-input wl-input__field ${e.emailError?"error":""}"
+                    class="wl-validation-input form-control form-input wl-input__field ${e.emailError?"error":""}"
                     placeholder="Email"
                     .value=${e.formEmail}
                     @input=${r=>e.handleEmailInput(r.target.value)}
                   >
-                  <label class="wl-field__error">${e.emailError||"Обязательно для заполнения"}</label>
+                  <label class="wl-field__error wl-validation-message">${e.emailError||"Обязательно для заполнения"}</label>
                 </div>`:t}
 
             ${e.builtWheelUrl?l`<button
@@ -148,8 +148,8 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
                   <span class="wl-cta__text">${a}</span>
                 </button>`:t}
 
-            <div class="wl-consent ${e.agreeError?"wl-consent--error":""}">
-              <span class="wl-consent__required" aria-hidden="true">Согласие обязательно</span>
+            <div class="wl-consent wl-validation-consent ${e.agreeError?"wl-consent--error error":""}">
+              <span class="wl-consent__required wl-validation-message" aria-hidden="true">Согласие обязательно</span>
               <input
                 type="checkbox"
                 id="wl-skin2-agree"

@@ -85,28 +85,28 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
 
       <form @submit=${r=>r.preventDefault()}>
         <div class="form">
-          ${e.config.settings.phone.enabled?t`<div class="input-row">
+          ${e.config.settings.phone.enabled?t`<div class="input-row wl-validation-field">
                 <input
                   type="tel"
                   inputmode="tel"
                   autocomplete="tel"
-                  class="form-control form-input js-phone ${e.phoneError?"error":""}"
+                  class="wl-validation-input form-control form-input js-phone ${e.phoneError?"error":""}"
                   placeholder=${e.phone.placeholder||"Номер телефона"}
                   .value=${$(e.phone.formatted)}
                   @input=${r=>e.handlePhoneInput(r)}
                 >
-                <label class="error">${e.phoneError||"Обязательно для заполнения"}</label>
+                <label class="error wl-validation-message">${e.phoneError||"Обязательно для заполнения"}</label>
               </div>`:n}
 
-          ${e.config.settings.email.enabled?t`<div class="input-row">
+          ${e.config.settings.email.enabled?t`<div class="input-row wl-validation-field">
                 <input
                   type="email"
-                  class="form-control form-input ${e.emailError?"error":""}"
+                  class="wl-validation-input form-control form-input ${e.emailError?"error":""}"
                   placeholder="Email"
                   .value=${e.formEmail}
                   @input=${r=>e.handleEmailInput(r.target.value)}
                 >
-                <label class="error">${e.emailError||"Обязательно для заполнения"}</label>
+                <label class="error wl-validation-message">${e.emailError||"Обязательно для заполнения"}</label>
               </div>`:n}
 
           <a
@@ -122,8 +122,8 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
       </form>
 
       <div class="agree">
-        <div class="input-checkbox ${e.agreeError?"error":""}">
-          <label class="error">Согласие обязательно</label>
+        <div class="input-checkbox wl-validation-consent ${e.agreeError?"error":""}">
+          <label class="error wl-validation-message">Согласие обязательно</label>
           <input
             type="checkbox"
             id="wl-rules-agree"
