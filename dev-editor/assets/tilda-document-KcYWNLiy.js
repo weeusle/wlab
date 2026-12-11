@@ -437,32 +437,38 @@ input.wl-validation-input.error {
 }
 .wl-validation-consent:is(.error, [data-error], :has([aria-invalid="true"])) {
   position: relative;
-  outline: 1px solid #af2018;
-  outline-offset: 3px;
-  border-color: transparent;
+  border: 1px solid #af2018;
   border-radius: 10px;
+  padding: 10px 10px 15px;
   animation: wl-validation-wobble 500ms ease;
 }
 .wl-validation-field .wl-validation-message,
 .wl-validation-consent .wl-validation-message {
   position: absolute;
-  transform: none;
+  transform: translateY(-100%);
   z-index: 2;
-  inset: -11px auto auto 12px;
+  inset: 13px auto auto 16px;
   width: max-content;
-  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
   margin: 0;
   padding: 4px 7px;
   border-radius: 8px;
   background: #fff7f7;
   color: #e00;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 16px;
   white-space: normal;
   overflow-wrap: anywhere;
+  pointer-events: none;
 }
-.wl-validation-consent .wl-validation-message { top: -15px; }
+.wl-validation-consent .wl-validation-message { top: 1px; }
+
+/* Leave room for a badge above the next consent row in a stack. */
+.wl-validation-consent + .wl-validation-consent:is(.error, [data-error], :has([aria-invalid="true"])) {
+  margin-block-start: 22px;
+}
 @keyframes wl-validation-wobble {
   0%, 100% { transform: translateX(0); }
   15% { transform: translateX(-2.5%) rotate(-3deg); }
