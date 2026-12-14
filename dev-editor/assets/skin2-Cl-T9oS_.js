@@ -5,7 +5,7 @@ import{o as v}from"./style-map-Dtks8l3O.js";import{p as x}from"./modal-placement
         @keydown=${i=>{(i.code==="Space"||i.key===" ")&&i.preventDefault()}}
         @click=${()=>{this.consents=this.consents.map((i,d)=>d===t?!i:i),this.consentErrors=this.consentErrors.map((i,d)=>d===t?!1:i)}}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" /></svg></button>
       <span class="consent-caption">Даю ${n?r`<a href=${n} target="_blank" rel="noopener noreferrer">согласие</a>`:r`<span class="document-unavailable" title="Документ еще не подключен">согласие</span>`}
-        ${e?" на рекламную рассылку по e-mail":" на обработку персональных данных по политике конфиденциальности"}</span>
+        ${e?" на получение информации об акциях, скидках, новинках и специальных предложениях по электронной почте":" на обработку персональных данных по политике конфиденциальности"}</span>
       ${this.consentErrors[t]?r`<span class="wl-validation-message" id=${`consent-error-${t}`}>Согласие обязательно</span>`:s}
     </div>`}render(){if(!this.isOpen)return s;const t=this.imageUrl,e=t===b;return r`<div class="overlay" @click=${()=>this.close()}></div>
       <div class="viewport" style=${v(x(this.config?.settings?.layout))}><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="title" tabindex="-1"
