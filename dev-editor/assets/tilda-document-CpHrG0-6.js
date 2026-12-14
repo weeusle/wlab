@@ -568,7 +568,7 @@ Object.defineProperty(window, 'parent', { configurable: true, value: window });
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    letter-spacing: 0%;
+    letter-spacing: normal;
 }
 
 .custom-widget-steps-count {
@@ -587,7 +587,7 @@ Object.defineProperty(window, 'parent', { configurable: true, value: window });
     font-weight: 500;
     font-size: 16px;
     line-height: 24px;
-    letter-spacing: 0%;
+    letter-spacing: normal;
 }
 
 .custom-widget-header {
