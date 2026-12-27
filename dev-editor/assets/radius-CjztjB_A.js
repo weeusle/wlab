@@ -1,0 +1,1 @@
+function a(t,n=50,m=100){const i=t==null||t===""?n:Number(t),r=Number.isFinite(i)?i:n;if(m<=40)return Math.round(Math.max(0,Math.min(40,r)));const o=Math.max(0,Math.min(100,r));return Math.round(o*.64)}export{a as w};
