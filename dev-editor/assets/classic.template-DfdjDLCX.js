@@ -1,12 +1,12 @@
-import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-xeR7lwO4.js";import{e as g}from"./class-map-Cz4dDfRf.js";import{f as u}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function p(e){if(e.config.design.hideLogo)return t;const n={badge:!0,"badge--visible":e._badgeVisible};return i`
+import{b as n,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-xeR7lwO4.js";import{e as g}from"./class-map-Cz4dDfRf.js";import{f as u}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function w(e){if(e.config.design.hideLogo)return t;const i={badge:!0,"badge--visible":e._badgeVisible};return n`
     <div
-      class=${g(n)}
+      class=${g(i)}
       @mouseenter=${()=>e._onBadgeEnter()}
       @mouseleave=${()=>e._onBadgeLeave()}
     >
       <wl-copyright></wl-copyright>
     </div>
-  `}function _(e){if(!e.isOpen)return i`${d()}`;const n=["wheel-holder"];e.widgetState==="spinning"&&n.push("wheel-holder--centered"),e.widgetState==="win"&&n.push("wheel-holder--win");let a="";const l=window.innerWidth<576,s=8,o=l?45:0;return e.widgetState==="spinning"&&e.isAnimating&&e.spinFinalAngleDeg===null?a="":e.spinFinalAngleDeg!==null&&e.spinSector!==null?a=`transform: rotate(${e.spinFinalAngleDeg+o}deg);`:e.spinSector!==null&&e.wheelLockedToSector?a=`transform: rotate(${360/s*e.spinSector+o}deg);`:e.wheelAngle!==null&&(a=`transform: rotate(${e.wheelAngle+o}deg); transition: transform 250ms ease-out;`),i`
+  `}function _(e){if(!e.isOpen)return n`${s()}`;const i=["wheel-holder"];e.widgetState==="spinning"&&i.push("wheel-holder--centered"),e.widgetState==="win"&&i.push("wheel-holder--win");let a="";const r=window.innerWidth<576,l=8,o=r?45:0;return e.widgetState==="spinning"&&e.isAnimating&&e.spinFinalAngleDeg===null?a="":e.spinFinalAngleDeg!==null&&e.spinSector!==null?a=`transform: rotate(${e.spinFinalAngleDeg+o}deg);`:e.spinSector!==null&&e.wheelLockedToSector?a=`transform: rotate(${360/l*e.spinSector+o}deg);`:e.wheelAngle!==null&&(a=`transform: rotate(${e.wheelAngle+o}deg); transition: transform 250ms ease-out;`),n`
     <div class="widget widget--modal widget-fortune-2 widget-fortune-2--skin-2">
       <div class="widget-overlay"></div>
       <div
@@ -14,27 +14,27 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
         @mouseenter=${()=>e._onWidgetEnter()}
         @mouseleave=${()=>e._onWidgetLeave()}
       >
-        ${e.orderData?.isTest&&e.widgetState==="win"&&!e.isEditMode?i`<div class="test-watermark" aria-hidden="true">
+        ${e.orderData?.isTest&&e.widgetState==="win"&&!e.isEditMode?n`<div class="test-watermark" aria-hidden="true">
               <span class="test-watermark__text">Это тестовая версия виджета, призы недействительны</span>
             </div>`:t}
         <div class="animation-wrapper ${e.widgetState==="spinning"&&e.isAnimating?"animation-wrapper--active":""}">
           <div class="wheel-circle-animation"></div>
         </div>
         <div class="widget-content widget-content--${e.widgetState}">
-          <a class="widget-close btn-square" @click=${r=>{r.preventDefault(),e.close()}}>
+          <a class="widget-close btn-square" @click=${d=>{d.preventDefault(),e.close()}}>
             <i class="icon-24"><svg><use href="#wl-icon-x-close"></use></svg></i>
           </a>
 
-          ${p(e)}
+          ${w(e)}
 
           <div class="widget-container ${e.config.design.hideLogo?"no-logo":""} ${e.isContentFading?"widget-container--fading":""}">
-            ${e.widgetState==="main"?w(e):t}
+            ${e.widgetState==="main"?p(e):t}
             ${e.widgetState==="spinning"?v():t}
             ${e.widgetState==="win"?f(e):t}
             ${e.widgetState==="deactivated"?m(e):t}
           </div>
 
-          <div class="${n.join(" ")}">
+          <div class="${i.join(" ")}">
             <div class="wheel-frame">
               <div class="wheel ${e.widgetState!=="spinning"&&!e.wheelIdleStopped&&!(e.widgetState==="win"&&e.spinSector!==null&&e.wheelLockedToSector)?"wheel--waiting":""}">
                 <img
@@ -52,14 +52,14 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
       </div>
     </div>
 
-    ${d()}
-  `}function w(e){const n=e.config.texts;return i`
+    ${s()}
+  `}function p(e){const i=e.config.texts,a=e.config.policy,r=String(a?.url||a?.customUrl||"").trim();return n`
     <div class="wlab-fortune__step-1">
-      ${e.config.spinCountDown||e.config.countdownEndDate?i`<div class="wlab-fortune__tags">
+      ${e.config.spinCountDown||e.config.countdownEndDate?n`<div class="wlab-fortune__tags">
             <span class="tags-string">
-              ${e.config.spinCountDown?i`<span class="tag tag--primary">${e.config.spinCountDown}</span>`:t}
-              ${e.config.countdownEndDate?i`<span class="tag">${u(e.config.countdownEndDate)}</span>`:t}
-              ${e.config.countdownEndDate?i`<wl-countdown
+              ${e.config.spinCountDown?n`<span class="tag tag--primary">${e.config.spinCountDown}</span>`:t}
+              ${e.config.countdownEndDate?n`<span class="tag">${u(e.config.countdownEndDate)}</span>`:t}
+              ${e.config.countdownEndDate?n`<wl-countdown
                     target-time="${e.config.countdownEndDate}"
                     end-text="Акция закончилась"
                     tag-class="tag"
@@ -68,15 +68,15 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
           </div>`:t}
 
       <div class="h1">
-        ${n.mainHeader||""}
-        ${n.secondHeader?i`<span class="h2">${n.secondHeader}</span>`:t}
+        ${i.mainHeader||""}
+        ${i.secondHeader?n`<span class="h2">${i.secondHeader}</span>`:t}
       </div>
 
-      ${n.thirdHeader?i`<div class="h3">${n.thirdHeader}</div>`:t}
+      ${i.thirdHeader?n`<div class="h3">${i.thirdHeader}</div>`:t}
 
-      <form @submit=${a=>a.preventDefault()}>
+      <form @submit=${l=>l.preventDefault()}>
         <div class="form">
-          ${e.config.settings.phone.enabled?i`<div class="input-row wl-validation-field">
+          ${e.config.settings.phone.enabled?n`<div class="input-row wl-validation-field">
                 <input
                   type="tel"
                   inputmode="tel"
@@ -84,30 +84,30 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
                   class="wl-validation-input form-control form-input js-phone ${e.phoneError?"error":""}"
                   placeholder=${e.phone.placeholder||"Номер телефона"}
                   .value=${c(e.phone.formatted)}
-                  @input=${a=>e.handlePhoneInput(a)}
+                  @input=${l=>e.handlePhoneInput(l)}
                 >
                 <label class="error wl-validation-message">${e.phoneError||"Обязательно для заполнения"}</label>
               </div>`:t}
 
-          ${e.config.settings.email.enabled?i`<div class="input-row wl-validation-field">
+          ${e.config.settings.email.enabled?n`<div class="input-row wl-validation-field">
                 <input
                   type="email"
                   class="wl-validation-input form-control form-input ${e.emailError?"error":""}"
                   placeholder="Email"
                   .value=${e.formEmail}
-                  @input=${a=>e.handleEmailInput(a.target.value)}
+                  @input=${l=>e.handleEmailInput(l.target.value)}
                 >
                 <label class="error wl-validation-message">${e.emailError||"Обязательно для заполнения"}</label>
               </div>`:t}
 
-          ${e.builtWheelUrl?i`<a
+          ${e.builtWheelUrl?n`<a
                 class="button button--accent button--lg button--full-width ${e.isSubmitting?"button--disabled":""}"
                 @click=${()=>e.handleSpin()}
               >
-                ${e.isSubmitting?i`<i class="icon-24 animation--rotate">
+                ${e.isSubmitting?n`<i class="icon-24 animation--rotate">
                   <svg><use href="#wl-icon-refresh"></use></svg>
                 </i>`:t}
-                ${n.buttonText||"Крутить колесо"}
+                ${i.buttonText||"Крутить колесо"}
               </a>`:t}
         </div>
       </form>
@@ -119,31 +119,30 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
             type="checkbox"
             id="wl-rules-agree"
             .checked=${e.agreeChecked}
-            @change=${a=>e.handleAgreeChange(a.target.checked)}
+            @change=${l=>e.handleAgreeChange(l.target.checked)}
           >
           <label for="wl-rules-agree">
             <svg><use href="#wl-icon-check-2"></use></svg>
           </label>
           <label for="wl-rules-agree" class="input-checkbox__caption">
-            Нажимая на&nbsp;кнопку «<span>${n.buttonText||"Крутить колесо"}</span>»,
-            вы&nbsp;соглашаетесь с&nbsp;<a href="${e.config.policy?.url||e.config.policy?.customUrl||""}" class="underlined" target="_blank">обработкой данных</a>
-            и&nbsp;правилами проведения рекламной акции
+            Даю согласие на обработку моих персональных данных в соответствии с
+            ${r?n`<a href=${r} class="underlined" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>`:n`<span>политикой обработки персональных данных</span>`}
           </label>
         </div>
       </div>
     </div>
-  `}function v(e){return i`<div class="wlab-fortune__step-2"></div>`}function f(e){const n=e.orderData;if(!n)return i`${t}`;const a=n.closeButton?.text||e.config.texts.winCloseText||"Закрыть",l=n.closeButton?.link||"",s=!!l&&l!=="javascript:void(0);",o=n.winHeader||e.config.texts.winHeader||"";return i`
+  `}function v(e){return n`<div class="wlab-fortune__step-2"></div>`}function f(e){const i=e.orderData;if(!i)return n`${t}`;const a=i.closeButton?.text||e.config.texts.winCloseText||"Закрыть",r=i.closeButton?.link||"",l=!!r&&r!=="javascript:void(0);",o=i.winHeader||e.config.texts.winHeader||"";return n`
     <div class="step-3">
       <div class="h1">
-        ${o} <span class="text-primary">${n.prize||""}</span>
+        ${o} <span class="text-primary">${i.prize||""}</span>
       </div>
 
-      ${n.promoCode||n.text||n.countDownDate||n.note?i`<div class="h3 instructions">
-            ${n.promoCode?i`<p>
-                  Ваш промокод: <span class="text-primary">${n.promoCode}</span>
-                  ${n.promoCodeTimeout?i`<div class="promo-code-timeout">
+      ${i.promoCode||i.text||i.countDownDate||i.note?n`<div class="h3 instructions">
+            ${i.promoCode?n`<p>
+                  Ваш промокод: <span class="text-primary">${i.promoCode}</span>
+                  ${i.promoCodeTimeout?n`<div class="promo-code-timeout">
                         <wl-countdown
-                          target-time="${n.promoCodeTimeout}"
+                          target-time="${i.promoCodeTimeout}"
                           label-text="Промокод действителен"
                           end-text="промокод больше не действителен"
                           tag-class="tag"
@@ -151,37 +150,37 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
                       </div>`:t}
                 </p>`:t}
 
-            ${n.text?i`<p>${n.text}</p>`:t}
+            ${i.text?n`<p>${i.text}</p>`:t}
 
-            ${n.countDownDate?i`<div class="countdown-date">
+            ${i.countDownDate?n`<div class="countdown-date">
                   <wl-countdown
-                    target-time="${n.countDownDate}"
+                    target-time="${i.countDownDate}"
                     label-text="Следующая попытка через"
                     end-text="Обновите страницу"
                     tag-class="tag"
                   ></wl-countdown>
                 </div>`:t}
 
-            ${n.note?i`<p class="note">${n.note}</p>`:t}
-          </div>`:e.config.texts.winText?i`<p class="h3">${e.config.texts.winText}</p>`:t}
+            ${i.note?n`<p class="note">${i.note}</p>`:t}
+          </div>`:e.config.texts.winText?n`<p class="h3">${e.config.texts.winText}</p>`:t}
 
       <div class="form">
-        ${s?i`<a
+        ${l?n`<a
               class="button button--ghost button--lg button--full-width"
-              href="${l}"
+              href="${r}"
               target="_blank"
               @click=${()=>e.handleFinish()}
-            >${a}</a>`:i`<a
+            >${a}</a>`:n`<a
               class="button button--ghost button--lg button--full-width"
-              @click=${r=>{r.preventDefault(),e.handleFinish()}}
+              @click=${d=>{d.preventDefault(),e.handleFinish()}}
             >${a}</a>`}
       </div>
     </div>
-  `}function m(e){return i`
+  `}function m(e){return n`
     <div class="wlab-fortune__deactivated">
       <div class="h1">${e.deactivationMessage}</div>
     </div>
-  `}function d(){return i`
+  `}function s(){return n`
     <div style="height:0;overflow:hidden;position:absolute;">
       <svg xmlns="http://www.w3.org/2000/svg">
         <symbol fill="none" viewBox="0 0 24 24" id="wl-icon-refresh">
@@ -201,4 +200,4 @@ import{b as i,A as t}from"./lit-element-Cn7T8F1W.js";import{l as c}from"./live-x
         </symbol>
       </svg>
     </div>
-  `}export{m as renderDeactivated,w as renderMainScreen,_ as renderRoot,v as renderSpinning,f as renderWinScreen};
+  `}export{m as renderDeactivated,p as renderMainScreen,_ as renderRoot,v as renderSpinning,f as renderWinScreen};

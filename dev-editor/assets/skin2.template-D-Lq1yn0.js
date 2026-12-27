@@ -63,7 +63,7 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
             <div class="widget-container ${e.config.design.hideLogo?"no-logo":""} ${e.isContentFading?"widget-container--fading":""}">
               ${e.widgetState==="main"?x(e):t}
               ${e.widgetState==="win"?$(e):t}
-              ${e.widgetState==="deactivated"?b(e):t}
+              ${e.widgetState==="deactivated"?y(e):t}
             </div>
 
             <div class="${o.join(" ")}">
@@ -161,12 +161,12 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
                 <svg viewBox="0 0 16 16"><use href="#wl-icon-check-2"></use></svg>
               </label>
               <label for="wl-skin2-agree" class="wl-consent__text">
-                Нажимая на&nbsp;кнопку «${a}», вы&nbsp;соглашаетесь с&nbsp;<a
-                  href="${o}"
-                  class="wl-consent__link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >обработкой данных</a>
+                Даю согласие на обработку моих персональных данных в соответствии с ${o?l`<a
+                      href="${o}"
+                      class="wl-consent__link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >политикой обработки персональных данных</a>`:l`<span>политикой обработки персональных данных</span>`}
               </label>
             </div>
           </form>
@@ -219,11 +219,11 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
             @click=${s=>{s.preventDefault(),e.handleFinish()}}
           >${a}</button>`}
     </div>
-  `}function b(e){return l`
+  `}function y(e){return l`
     <div class="wl-step wl-step--deactivated">
       <h2 class="wl-title">${e.deactivationMessage}</h2>
     </div>
-  `}function y(){return p`
+  `}function b(){return p`
     <symbol viewBox="0 0 107 254.56" id="wl-icon-needle-light">
       <g filter="url(#filter0_i_19725_35581)">
         <circle cx="53.4105" cy="201.149" r="53.4105" fill="#F6F6F6"/>
@@ -319,7 +319,7 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
   `}function f(e){return l`
     <div style="height:0;overflow:hidden;position:absolute;">
       <svg xmlns="http://www.w3.org/2000/svg">
-        ${e.selectorCenterNeedle?y():t}
+        ${e.selectorCenterNeedle?b():t}
         <symbol viewBox="0 0 84 117" id="wl-icon-selector">
           <path
             d="M42 1.2C19.1 1.2 0.6 19.7 0.6 42.6c0 8.3 2.5 16.1 6.7 22.6l25.9 43.6c2.7 4.6 4.1 6.9 5.9 7.6 1.6 0.7 3.3 0.7 4.9 0 1.8-0.8 3.2-3 6-7.6l26.5-43.2c4.4-6.6 7-14.5 7-23 0-22.9-18.5-41.4-41.4-41.4z"
@@ -338,4 +338,4 @@ import{b as l,A as t,w as p}from"./lit-element-Cn7T8F1W.js";import{l as w}from".
         </symbol>
       </svg>
     </div>
-  `}export{b as renderDeactivated,x as renderMainScreen,E as renderRoot,$ as renderWinScreen};
+  `}export{y as renderDeactivated,x as renderMainScreen,E as renderRoot,$ as renderWinScreen};

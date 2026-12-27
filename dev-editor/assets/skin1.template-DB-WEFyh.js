@@ -1,4 +1,4 @@
-import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-map-Dtks8l3O.js";import{a as w}from"./trigger-placement-B97QF76L.js";import{l as $}from"./live-xeR7lwO4.js";import{e as b}from"./class-map-Cz4dDfRf.js";import{f as h}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function k(e){return e.config.design.hideLogo?n:t`<div class="badge--mobile"><wl-copyright></wl-copyright></div>`}function _(e){if(e.config.design.hideLogo)return n;const i={"badge--desktop":!0,"badge--visible":e._badgeVisible};return t`
+import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-map-Dtks8l3O.js";import{a as w}from"./trigger-placement-B97QF76L.js";import{l as $}from"./live-xeR7lwO4.js";import{e as b}from"./class-map-Cz4dDfRf.js";import{f as h}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function k(e){return e.config.design.hideLogo?n:t`<div class="badge--mobile"><wl-copyright></wl-copyright></div>`}function y(e){if(e.config.design.hideLogo)return n;const i={"badge--desktop":!0,"badge--visible":e._badgeVisible};return t`
     <div
       class=${b(i)}
       @mouseenter=${()=>e._onBadgeEnter()}
@@ -6,12 +6,12 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
     >
       <wl-copyright></wl-copyright>
     </div>
-  `}function I(e){const i=e.config?.triggers?.button,r=i?.enabled??!1,l=i?.viewVariant||"",c=w(l,i?.offsetX??null,i?.offsetY??null),o=i?.borderRadius,d={...c,backgroundColor:i?.background||void 0,borderRadius:typeof o=="number"&&Number.isFinite(o)?`${Math.max(0,Math.min(40,o))}px`:void 0},u=i?.size||"",g=i?.animation?"animated":"",p=["wlab-widget-button",l,u,g].filter(Boolean).join(" ");return e.isOpen?t`
+  `}function I(e){const i=e.config?.triggers?.button,l=i?.enabled??!1,o=i?.viewVariant||"",r=w(o,i?.offsetX??null,i?.offsetY??null),s=i?.borderRadius,d={...r,backgroundColor:i?.background||void 0,borderRadius:typeof s=="number"&&Number.isFinite(s)?`${Math.max(0,Math.min(40,s))}px`:void 0},u=i?.size||"",g=i?.animation?"animated":"",p=["wlab-widget-button",o,u,g].filter(Boolean).join(" ");return e.isOpen?t`
     <a
       class="${p}"
-        style=${m(c)}
-      ?hidden=${!r}
-      @click=${s=>{s.preventDefault(),e.openTrigger="button",e.open()}}
+        style=${m(r)}
+      ?hidden=${!l}
+      @click=${c=>{c.preventDefault(),e.openTrigger="button",e.open()}}
     >
       <i class="icon-gift"><svg><use href="#wl-icon-gift"></use></svg></i>
     </a>
@@ -29,24 +29,24 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
               </div>`:n}
           <div class="animation-wrapper ${e.widgetState==="spinning"&&e.isAnimating&&!e.isHorizontal||e.spinBackground?"animation-wrapper--active":""} ${e.isAnimating?"animation-wrapper--spinning":""}"></div>
           <div class="widget-content">
-            <a class="widget-close btn-square" @click=${s=>{s.preventDefault(),e.close()}}>
+            <a class="widget-close btn-square" @click=${c=>{c.preventDefault(),e.close()}}>
               <i class="icon-24"><svg><use href="#wl-icon-x-close"></use></svg></i>
             </a>
 
             <div class="widget-container ${e.config.design.hideLogo?"no-logo":""}">
-              ${e.widgetState==="main"?y(e):n}
+              ${e.widgetState==="main"?_(e):n}
               ${e.widgetState==="spinning"?x():n}
               ${e.widgetState==="win"?C(e):n}
               ${e.widgetState==="deactivated"?D(e):n}
             </div>
 
-            ${E(e)}
+            ${S(e)}
 
             ${k(e)}
           </div>
         </div>
 
-        ${_(e)}
+        ${y(e)}
       </div>
     </div>
 
@@ -55,14 +55,14 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
       <a
         class="${p}"
         style=${m(d)}
-        ?hidden=${!r}
-        @click=${s=>{s.preventDefault(),e.openTrigger="button",e.open()}}
+        ?hidden=${!l}
+        @click=${c=>{c.preventDefault(),e.openTrigger="button",e.open()}}
       >
         <i class="icon-gift"><svg><use href="#wl-icon-gift"></use></svg></i>
       </a>
 
       ${v()}
-    `}function y(e){const i=e.config.texts;return t`
+    `}function _(e){const i=e.config.texts,l=e.config.policy,o=String(l?.url||l?.customUrl||"").trim();return t`
     <div class="carousel__step-1">
       ${e.config.spinCountDown||e.config.countdownEndDate?t`<div class="carousel__tags">
             <span class="tags-string">
@@ -134,17 +134,16 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
             <svg><use href="#wl-icon-check-2"></use></svg>
           </label>
           <label for="wl-rules-agree" class="input-checkbox__caption">
-            Нажимая на&nbsp;кнопку «<span>${i.buttonText||"Крутить барабан"}</span>»,
-            вы&nbsp;соглашаетесь с&nbsp;<a href="${e.config.policy?.url||e.config.policy?.customUrl||""}" class="underlined" target="_blank">обработкой данных</a>
-            и&nbsp;правилами проведения рекламной акции
+            Даю согласие на обработку моих персональных данных в соответствии с
+            ${o?t`<a href=${o} class="underlined" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a>`:t`<span>политикой обработки персональных данных</span>`}
           </label>
         </div>
       </div>
     </div>
-  `}function x(e){return t`<div class="carousel__step-2"></div>`}function C(e){const i=e.orderData;if(!i)return t`${n}`;const r=i.closeButton?.text||"Закрыть",l=i.closeButton?.link||"",c=!!l&&l!=="javascript:void(0);",o=i.winHeader||e.config.texts.winHeader||"";return t`
+  `}function x(e){return t`<div class="carousel__step-2"></div>`}function C(e){const i=e.orderData;if(!i)return t`${n}`;const l=i.closeButton?.text||"Закрыть",o=i.closeButton?.link||"",r=!!o&&o!=="javascript:void(0);",s=i.winHeader||e.config.texts.winHeader||"";return t`
     <div class="step-3">
       <div class="h1">
-        ${o} <span class="text-primary">${i.prize||""}</span>
+        ${s} <span class="text-primary">${i.prize||""}</span>
       </div>
 
       <div class="h3 instructions">
@@ -175,28 +174,28 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
       </div>
 
       <div class="form">
-        ${c?t`<a
+        ${r?t`<a
               class="button button--lg button--full-width"
-              href="${l}"
+              href="${o}"
               target="_blank"
               @click=${()=>e.handleFinish()}
-            >${r}</a>`:t`<a
+            >${l}</a>`:t`<a
               class="button button--lg button--full-width"
               @click=${d=>{d.preventDefault(),e.handleFinish()}}
-            >${r}</a>`}
+            >${l}</a>`}
       </div>
     </div>
   `}function D(e){return t`
     <div class="carousel__deactivated">
       <div class="h1">${e.deactivationMessage}</div>
     </div>
-  `}function E(e){const i=["carousel__container"],r=!e.isHorizontal&&e.widgetState==="spinning"&&!e.carouselExiting,l=e.isHorizontal&&e.isMobileCentered;(r||l)&&(i.push("carousel__container--centered"),e.isAnimating&&i.push("carousel__container--run-game")),!e.isHorizontal&&e.carouselExiting&&i.push("carousel__container--exiting");const o=e.config?.wheel?.gifts??[],d=e.config?.design?.colors?.light??e.config?.design?.colors?.dark??null,u={primary:d?.primary??"",accent:d?.accent??""},g=new Map;for(const a of o)a.id!==void 0&&g.set(a.id,a);const p=a=>{if(a.duplicate===void 0)return a;const f=g.get(a.duplicate);return f?{...f,order:a.order,id:a.id,duplicate:a.duplicate}:a},s=o.map((a,f)=>M(p(a),f,e.recoloredIcons,u));return t`
+  `}function S(e){const i=["carousel__container"],l=!e.isHorizontal&&e.widgetState==="spinning"&&!e.carouselExiting,o=e.isHorizontal&&e.isMobileCentered;(l||o)&&(i.push("carousel__container--centered"),e.isAnimating&&i.push("carousel__container--run-game")),!e.isHorizontal&&e.carouselExiting&&i.push("carousel__container--exiting");const s=e.config?.wheel?.gifts??[],d=e.config?.design?.colors?.light??e.config?.design?.colors?.dark??null,u={primary:d?.primary??"",accent:d?.accent??""},g=new Map;for(const a of s)a.id!==void 0&&g.set(a.id,a);const p=a=>{if(a.duplicate===void 0)return a;const f=g.get(a.duplicate);return f?{...f,order:a.order,id:a.id,duplicate:a.duplicate}:a},c=s.map((a,f)=>E(p(a),f,e.recoloredIcons,u));return t`
     <div class="${i.join(" ")}">
       <div class="carousel__circle-animation"></div>
       <div class="carousel__track-outer">
         <div class="carousel__track-wrapper">
           <div class="carousel__track">
-            ${s}
+            ${c}
           </div>
         </div>
         <div class="selector">
@@ -204,8 +203,8 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
         </div>
       </div>
     </div>
-  `}function M(e,i,r,l){const c=["carousel__item"],o=e.image?.url??"",u=e.image?.recolor===!0?e.isMain===!0?"#111111":i%2===0?l.accent:l.primary:"",g=o&&u?`${o}__${u}`:"",s=(g?r.get(g)??"":"")||o,a=e.background?.url?"color: var(--color-prize-text-light)":"";return t`
-    <div class="${c.join(" ")}" data-item="${i}" data-is-main="${e.isMain===!0?"true":n}">
+  `}function E(e,i,l,o){const r=["carousel__item"],s=e.image?.url??"",u=e.image?.recolor===!0?e.isMain===!0?"#111111":i%2===0?o.accent:o.primary:"",g=s&&u?`${s}__${u}`:"",c=(g?l.get(g)??"":"")||s,a=e.background?.url?"color: var(--color-prize-text-light)":"";return t`
+    <div class="${r.join(" ")}" data-item="${i}" data-is-main="${e.isMain===!0?"true":n}">
       ${e.background?.url?t`<img class="carousel__item-background" src="${e.background.url}" alt="">`:t`<svg class="carousel__item-diamond" aria-hidden="true">
             <defs>
               <linearGradient id="dmd-g" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
@@ -217,8 +216,8 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
             </defs>
             <use href="#wl-icon-diamond"></use>
           </svg>`}
-      ${s?t`<span class="carousel__item-image">
-            <img src="${s}" alt="">
+      ${c?t`<span class="carousel__item-image">
+            <img src="${c}" alt="">
           </span>`:n}
       ${e.header?t`<div class="carousel__item-text" style="${a}">${e.header}</div>`:n}
     </div>
@@ -262,4 +261,4 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
         </symbol>
       </svg>
     </div>
-  `}export{D as renderDeactivated,y as renderMainScreen,I as renderRoot,x as renderSpinning,C as renderWinScreen};
+  `}export{D as renderDeactivated,_ as renderMainScreen,I as renderRoot,x as renderSpinning,C as renderWinScreen};
