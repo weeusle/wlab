@@ -1,0 +1,1 @@
+import e from"./formSettings-N26JaWSH.js";const o={form:["texts.title","texts.subtitle","texts.buttonText"],success:["texts.successTitle","texts.successText","texts.successButton"]},c=e.views.map(({label:s,value:t})=>({kind:"button",label:s,type:"wlab:widgets:go2view",payload:{view:t},focusDestinations:o[t]}));export{c as devActions};

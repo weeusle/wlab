@@ -1,4 +1,4 @@
-import{a as x,b as a}from"./lit-element-Cn7T8F1W.js";import{n as p}from"./state-DXFthFZC.js";import{W as s}from"./trigger-button-DLv0VV4O.js";var d=Object.defineProperty,l=(e,i,g,h)=>{for(var t=void 0,r=e.length-1,n;r>=0;r--)(n=e[r])&&(t=n(i,g,t)||t);return t&&d(i,g,t),t};class o extends s{constructor(){super(...arguments),this.label=""}static{this.styles=x`
+import{a,b as x}from"./lit-element-Cn7T8F1W.js";import{n as p}from"./state-DXFthFZC.js";import{W as s}from"./trigger-button-CuRbFjoc.js";var l=Object.defineProperty,d=(e,r,n,h)=>{for(var t=void 0,i=e.length-1,g;i>=0;i--)(g=e[i])&&(t=g(r,n,t)||t);return t&&l(r,n,t),t};class o extends s{constructor(){super(...arguments),this.label=""}static{this.styles=a`
     ${s.styles}
     :host {
       --text-trigger-height: 48px;
@@ -52,12 +52,18 @@ import{a as x,b as a}from"./lit-element-Cn7T8F1W.js";import{n as p}from"./state-
       hyphens: none;
     }
     :host(.square) { border-radius: var(--text-trigger-radius, 40px); }
+    :host(.animated) {
+      animation: wl-pulse 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      transform-origin: center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
     :host(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
     @keyframes wl-pulse {
-      0%, 100% { transform: scale3d(1, 1, 1); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
-      50% { transform: scale3d(1.025, 1.025, 1.025); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
     }
     @media (prefers-reduced-motion: reduce) {
       :host { animation: none !important; transition: none; }
     }
-  `}render(){return super.render(),a`<span>${this.label}</span>`}}l([p()],o.prototype,"label");customElements.get("wl-text-trigger-button")||customElements.define("wl-text-trigger-button",o);export{o as W};
+  `}render(){return super.render(),x`<span>${this.label}</span>`}}d([p()],o.prototype,"label");customElements.get("wl-text-trigger-button")||customElements.define("wl-text-trigger-button",o);export{o as W};

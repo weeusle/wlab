@@ -1,12 +1,12 @@
-import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-map-Dtks8l3O.js";import{a as w}from"./trigger-placement-B97QF76L.js";import{l as $}from"./live-xeR7lwO4.js";import{e as b}from"./class-map-Cz4dDfRf.js";import{f as h}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./message-bus-KbWaFWkL.js";import"./state-DXFthFZC.js";function k(e){return e.config.design.hideLogo?n:t`<div class="badge--mobile"><wl-copyright></wl-copyright></div>`}function y(e){if(e.config.design.hideLogo)return n;const i={"badge--desktop":!0,"badge--visible":e._badgeVisible};return t`
+import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-map-Dtks8l3O.js";import{a as w}from"./trigger-placement-B97QF76L.js";import{t as $}from"./trigger-button-CuRbFjoc.js";import{l as b}from"./live-xeR7lwO4.js";import{e as h}from"./class-map-Cz4dDfRf.js";import{f as k}from"./countdown-DSb2jEtO.js";import"./wlab-copyright-DTYIeDEb.js";import"./directive-DTH0hksN.js";import"./state-DXFthFZC.js";import"./message-bus-KbWaFWkL.js";function y(e){return e.config.design.hideLogo?n:t`<div class="badge--mobile"><wl-copyright></wl-copyright></div>`}function _(e){if(e.config.design.hideLogo)return n;const i={"badge--desktop":!0,"badge--visible":e._badgeVisible};return t`
     <div
-      class=${b(i)}
+      class=${h(i)}
       @mouseenter=${()=>e._onBadgeEnter()}
       @mouseleave=${()=>e._onBadgeLeave()}
     >
       <wl-copyright></wl-copyright>
     </div>
-  `}function I(e){const i=e.config?.triggers?.button,l=i?.enabled??!1,o=i?.viewVariant||"",r=w(o,i?.offsetX??null,i?.offsetY??null),s=i?.borderRadius,d={...r,backgroundColor:i?.background||void 0,borderRadius:typeof s=="number"&&Number.isFinite(s)?`${Math.max(0,Math.min(40,s))}px`:void 0},u=i?.size||"",g=i?.animation?"animated":"",p=["wlab-widget-button",o,u,g].filter(Boolean).join(" ");return e.isOpen?t`
+  `}function F(e){const i=e.config?.triggers?.button,l=i?.enabled??!1,o=i?.viewVariant||"",r=w(o,i?.offsetX??null,i?.offsetY??null),s=e.config?.settings?.borderRadius,d={...r,backgroundColor:i?.background||void 0,borderRadius:typeof s=="number"&&Number.isFinite(s)?`${$(s)}px`:void 0},u=i?.size||"",g=i?.animation?"animated":"",p=["wlab-widget-button",o,u,g].filter(Boolean).join(" ");return e.isOpen?t`
     <a
       class="${p}"
         style=${m(r)}
@@ -34,19 +34,19 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
             </a>
 
             <div class="widget-container ${e.config.design.hideLogo?"no-logo":""}">
-              ${e.widgetState==="main"?_(e):n}
-              ${e.widgetState==="spinning"?x():n}
-              ${e.widgetState==="win"?C(e):n}
-              ${e.widgetState==="deactivated"?D(e):n}
+              ${e.widgetState==="main"?x(e):n}
+              ${e.widgetState==="spinning"?C():n}
+              ${e.widgetState==="win"?D(e):n}
+              ${e.widgetState==="deactivated"?S(e):n}
             </div>
 
-            ${S(e)}
+            ${E(e)}
 
-            ${k(e)}
+            ${y(e)}
           </div>
         </div>
 
-        ${y(e)}
+        ${_(e)}
       </div>
     </div>
 
@@ -62,12 +62,12 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
       </a>
 
       ${v()}
-    `}function _(e){const i=e.config.texts,l=e.config.policy,o=String(l?.url||l?.customUrl||"").trim();return t`
+    `}function x(e){const i=e.config.texts,l=e.config.policy,o=String(l?.url||l?.customUrl||"").trim();return t`
     <div class="carousel__step-1">
       ${e.config.spinCountDown||e.config.countdownEndDate?t`<div class="carousel__tags">
             <span class="tags-string">
               ${e.config.spinCountDown?t`<span class="tag tag--primary">${e.config.spinCountDown}</span>`:n}
-              ${e.config.countdownEndDate?t`<span class="tag">${h(e.config.countdownEndDate)}</span>`:n}
+              ${e.config.countdownEndDate?t`<span class="tag">${k(e.config.countdownEndDate)}</span>`:n}
               ${e.config.countdownEndDate?t`<wl-countdown
                     target-time="${e.config.countdownEndDate}"
                     end-text="Акция закончилась"
@@ -92,7 +92,7 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
                   autocomplete="tel"
                   class="wl-validation-input form-control form-input js-phone ${e.phoneError?"error":""}"
                   placeholder=${e.phone.placeholder||"Номер телефона"}
-                  .value=${$(e.phone.formatted)}
+                  .value=${b(e.phone.formatted)}
                   @input=${r=>e.handlePhoneInput(r)}
                 >
                 <label class="error wl-validation-message">${e.phoneError||"Обязательно для заполнения"}</label>
@@ -140,7 +140,7 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
         </div>
       </div>
     </div>
-  `}function x(e){return t`<div class="carousel__step-2"></div>`}function C(e){const i=e.orderData;if(!i)return t`${n}`;const l=i.closeButton?.text||"Закрыть",o=i.closeButton?.link||"",r=!!o&&o!=="javascript:void(0);",s=i.winHeader||e.config.texts.winHeader||"";return t`
+  `}function C(e){return t`<div class="carousel__step-2"></div>`}function D(e){const i=e.orderData;if(!i)return t`${n}`;const l=i.closeButton?.text||"Закрыть",o=i.closeButton?.link||"",r=!!o&&o!=="javascript:void(0);",s=i.winHeader||e.config.texts.winHeader||"";return t`
     <div class="step-3">
       <div class="h1">
         ${s} <span class="text-primary">${i.prize||""}</span>
@@ -185,11 +185,11 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
             >${l}</a>`}
       </div>
     </div>
-  `}function D(e){return t`
+  `}function S(e){return t`
     <div class="carousel__deactivated">
       <div class="h1">${e.deactivationMessage}</div>
     </div>
-  `}function S(e){const i=["carousel__container"],l=!e.isHorizontal&&e.widgetState==="spinning"&&!e.carouselExiting,o=e.isHorizontal&&e.isMobileCentered;(l||o)&&(i.push("carousel__container--centered"),e.isAnimating&&i.push("carousel__container--run-game")),!e.isHorizontal&&e.carouselExiting&&i.push("carousel__container--exiting");const s=e.config?.wheel?.gifts??[],d=e.config?.design?.colors?.light??e.config?.design?.colors?.dark??null,u={primary:d?.primary??"",accent:d?.accent??""},g=new Map;for(const a of s)a.id!==void 0&&g.set(a.id,a);const p=a=>{if(a.duplicate===void 0)return a;const f=g.get(a.duplicate);return f?{...f,order:a.order,id:a.id,duplicate:a.duplicate}:a},c=s.map((a,f)=>E(p(a),f,e.recoloredIcons,u));return t`
+  `}function E(e){const i=["carousel__container"],l=!e.isHorizontal&&e.widgetState==="spinning"&&!e.carouselExiting,o=e.isHorizontal&&e.isMobileCentered;(l||o)&&(i.push("carousel__container--centered"),e.isAnimating&&i.push("carousel__container--run-game")),!e.isHorizontal&&e.carouselExiting&&i.push("carousel__container--exiting");const s=e.config?.wheel?.gifts??[],d=e.config?.design?.colors?.light??e.config?.design?.colors?.dark??null,u={primary:d?.primary??"",accent:d?.accent??""},g=new Map;for(const a of s)a.id!==void 0&&g.set(a.id,a);const p=a=>{if(a.duplicate===void 0)return a;const f=g.get(a.duplicate);return f?{...f,order:a.order,id:a.id,duplicate:a.duplicate}:a},c=s.map((a,f)=>M(p(a),f,e.recoloredIcons,u));return t`
     <div class="${i.join(" ")}">
       <div class="carousel__circle-animation"></div>
       <div class="carousel__track-outer">
@@ -203,7 +203,7 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
         </div>
       </div>
     </div>
-  `}function E(e,i,l,o){const r=["carousel__item"],s=e.image?.url??"",u=e.image?.recolor===!0?e.isMain===!0?"#111111":i%2===0?o.accent:o.primary:"",g=s&&u?`${s}__${u}`:"",c=(g?l.get(g)??"":"")||s,a=e.background?.url?"color: var(--color-prize-text-light)":"";return t`
+  `}function M(e,i,l,o){const r=["carousel__item"],s=e.image?.url??"",u=e.image?.recolor===!0?e.isMain===!0?"#111111":i%2===0?o.accent:o.primary:"",g=s&&u?`${s}__${u}`:"",c=(g?l.get(g)??"":"")||s,a=e.background?.url?"color: var(--color-prize-text-light)":"";return t`
     <div class="${r.join(" ")}" data-item="${i}" data-is-main="${e.isMain===!0?"true":n}">
       ${e.background?.url?t`<img class="carousel__item-background" src="${e.background.url}" alt="">`:t`<svg class="carousel__item-diamond" aria-hidden="true">
             <defs>
@@ -261,4 +261,4 @@ import{b as t,A as n}from"./lit-element-Cn7T8F1W.js";import{o as m}from"./style-
         </symbol>
       </svg>
     </div>
-  `}export{D as renderDeactivated,_ as renderMainScreen,I as renderRoot,x as renderSpinning,C as renderWinScreen};
+  `}export{S as renderDeactivated,x as renderMainScreen,F as renderRoot,C as renderSpinning,D as renderWinScreen};
