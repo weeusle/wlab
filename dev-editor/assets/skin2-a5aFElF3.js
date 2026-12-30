@@ -8,6 +8,8 @@ import{o as b}from"./style-map-Dtks8l3O.js";import{p as w}from"./modal-placement
               <p class="disclaimer">${this.text("disclaimer")}</p>
             </div>
             <aside class="summary">
+              <p class="result-label">${this.text("resultLabel")}</p>
+              <div class="result-number" aria-live="polite" aria-atomic="true">${t.error?"—":x.format(t.value)} <span>${this.text("resultUnit")}</span></div>
               ${this.success?i`
               <div class="confirmation">
                 <span class="success-mark" aria-hidden="true">
@@ -17,8 +19,6 @@ import{o as b}from"./style-map-Dtks8l3O.js";import{p as w}from"./modal-placement
                 <p>${this.text("successText")}</p>
                 <button class="success-close" type="button" @click=${()=>this.close()}>${this.text("closeText")}</button>
               </div>`:i`
-              <p class="result-label">${this.text("resultLabel")}</p>
-              <div class="result-number" aria-live="polite" aria-atomic="true">${t.error?"—":x.format(t.value)} <span>${this.text("resultUnit")}</span></div>
               <div class="contact-prompt">
                 <h3>${this.config?.texts?.contactTitle??o.texts.contactTitle}</h3>
                 <p>${this.config?.texts?.contactSubtitle??o.texts.contactSubtitle}</p>
